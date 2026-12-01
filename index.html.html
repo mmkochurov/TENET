@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TENET T4L — сравнение с конкурентами</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:#f4f6f8;
+    color:#1e293b;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+    line-height:1.5;
+  }
+  .container{max-width:1280px;margin:0 auto;padding:0 20px}
+
+  /* Шапка */
+  .site-header{
+    background:#ffffff;
+    border-bottom:1px solid #e2e8f0;
+    padding:18px 0;
+    position:sticky;top:0;z-index:50;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{display:flex;align-items:baseline;gap:10px;font-weight:900;font-size:24px;letter-spacing:.15em;color:#0f172a}
+  .logo .logo-sub{font-weight:500;font-size:13px;color:#64748b;letter-spacing:.05em;text-transform:uppercase}
+
+  /* Основной контент */
+  main{padding:40px 0 20px}
+  .page-hero{text-align:center;margin-bottom:40px}
+  .page-hero h1{
+    font-size:clamp(24px,5vw,38px);
+    font-weight:900;
+    letter-spacing:-.03em;
+    line-height:1.2;
+    color:#0f172a;
+  }
+
+  /* Блок преимуществ T4L */
+  .hero-block{
+    background:#eff6ff;
+    border:1px solid #bfdbfe;
+    border-radius:20px;
+    padding:32px 28px;
+    margin-bottom:24px;
+    box-shadow:0 4px 6px -1px rgba(0,0,0,.02);
+  }
+  .hero-block h2{font-size:16px;font-weight:800;color:#1e3a8a;letter-spacing:.02em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+  .hero-block h2::before{content:"";width:4px;height:18px;background:#2563eb;border-radius:2px}
+  .hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .hero-item{
+    background:#ffffff;
+    border:1px solid #e2e8f0;
+    border-radius:12px;
+    padding:16px 20px;
+    box-shadow:0 1px 2px rgba(0,0,0,.02);
+  }
+  .hero-item .hi-label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#64748b;font-weight:700;margin-bottom:6px}
+  .hero-item .hi-value{font-size:20px;font-weight:800;color:#0f172a;line-height:1.2}
+  .hero-item .hi-note{font-size:12px;color:#64748b;margin-top:6px;line-height:1.45}
+
+  /* Сворачиваемые блоки */
+  .collapsible-section{
+    background:#ffffff;
+    border:1px solid #e2e8f0;
+    border-radius:16px;
+    margin-bottom:24px;
+    overflow:hidden;
+    box-shadow:0 1px 3px rgba(0,0,0,.03);
+  }
+  .collapsible-btn{
+    width:100%;display:flex;align-items:center;justify-content:space-between;
+    padding:20px 24px;background:#f8fafc;border:none;cursor:pointer;
+    color:#0f172a;font-family:inherit;font-size:15px;font-weight:700;
+    transition:background .2s;
+  }
+  .collapsible-btn:hover{background:#f1f5f9}
+  .collapsible-btn .toggle-icon{
+    width:24px;height:24px;display:flex;align-items:center;justify-content:center;
+    transition:transform .3s;color:#64748b;
+    background:#e2e8f0;border-radius:50%;
+  }
+  .collapsible-btn.open .toggle-icon{transform:rotate(180deg);background:#cbd5e1;color:#0f172a}
+  .collapsible-content{max-height:0;overflow:hidden;transition:max-height .4s ease-out}
+  .collapsible-content.open{max-height:2500px}
+  .collapsible-inner{padding:0 24px 24px;overflow-x:auto}
+  
+  /* Таблицы */
+  .hint-text{font-size:13px;color:#64748b;margin-bottom:12px;font-weight:500;display:flex;align-items:center;gap:6px}
+  .data-table{width:100%;border-collapse:collapse;min-width:700px}
+  .data-table th,.data-table td{padding:12px 16px;text-align:left;font-size:13.5px;border-bottom:1px solid #f1f5f9;transition:background .2s,color .2s}
+  .data-table thead th{background:#f8fafc;color:#64748b;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+  .data-table tbody tr:last-child td{border-bottom:none}
+  .data-table td:first-child{font-weight:600;color:#0f172a}
+  
+  /* Интерактивные таблицы */
+  #dimensions-table tbody tr, #tech-table tbody tr{cursor:pointer}
+  #dimensions-table tbody tr:hover td, #tech-table tbody tr:hover td{background:#f1f5f9}
+  #dimensions-table tbody tr.selected-row td, #tech-table tbody tr.selected-row td{background:#e0f2fe !important;border-bottom-color:#bae6fd}
+  #dimensions-table tbody tr.selected-row td:first-child, #tech-table tbody tr.selected-row td:first-child{color:#0369a1;font-weight:800}
+  
+  /* Подсветка результатов */
+  .val-max{background:#dcfce7 !important;color:#166534 !important;font-weight:800}
+  .val-min{background:#fee2e2 !important;color:#991b1b !important;font-weight:600}
+
+  /* Сетка карточек */
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:24px}
+  .car-card{
+    background:#ffffff;
+    border:1px solid #e2e8f0;
+    border-radius:20px;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+    box-shadow:0 1px 3px rgba(0,0,0,.03);
+    transition:box-shadow .2s,transform .2s;
+  }
+  .car-card:hover{box-shadow:0 10px 15px -3px rgba(0,0,0,.05);transform:translateY(-2px)}
+  .card-top{padding:24px 24px 16px;border-bottom:1px solid #f1f5f9;background:#fcfdfe}
+  .car-name{font-size:20px;font-weight:800;color:#0f172a;letter-spacing:-.02em;line-height:1.25;margin-bottom:4px}
+  .car-sub{color:#64748b;font-size:13px;font-weight:500}
+
+  /* Технические строки */
+  .tech-block{padding:16px 24px;border-bottom:1px solid #f1f5f9;background:#f8fafc}
+  .tech-title{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:#64748b;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+  .tech-title svg{color:#b91c1c}
+  .tech-row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:13px;gap:12px}
+  .tech-row:last-child{border-bottom:none}
+  .tech-param{color:#475569;flex-shrink:0;font-weight:500}
+  .tech-comp{font-weight:600;color:#334155;text-align:right;line-height:1.4}
+  .tech-comp .t4l-val{color:#0f172a;font-weight:700}
+  .tech-comp .arrow{color:#94a3b8;font-weight:400;margin:0 4px}
+  .tech-comp .win{color:#b91c1c;font-weight:700}
+
+  /* Сворачиваемый блок проблем */
+  .defects-section{border-bottom:1px solid #f1f5f9}
+  .defects-toggle{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:16px 24px;background:transparent;border:none;cursor:pointer;
+    color:#b91c1c;font-family:inherit;font-size:12px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.05em;transition:background .2s;
+  }
+  .defects-toggle:hover{background:#fef2f2}
+  .defects-toggle .toggle-icon{
+    width:20px;height:20px;display:flex;align-items:center;justify-content:center;
+    transition:transform .25s;color:#b91c1c;
+  }
+  .defects-toggle.open .toggle-icon{transform:rotate(180deg)}
+  .defects-content{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .defects-content.open{max-height:3000px}
+  .defects-inner{padding:0 24px 24px}
+  .defect-category{margin-bottom:16px;border-left:3px solid #fca5a5;padding-left:12px}
+  .defect-category:last-child{margin-bottom:0}
+  .defect-cat-title{font-size:11px;font-weight:800;color:#991b1b;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+  .defect-item{font-size:13px;color:#334155;line-height:1.45;margin-bottom:8px}
+  .defect-item:last-child{margin-bottom:0}
+  .defect-name{font-weight:700;color:#0f172a}
+  .defect-desc{color:#475569}
+
+  /* Сравнение с T4L */
+  .vs-block{margin:16px 24px 24px;padding:16px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px}
+  .vs-block .vs-title{font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:#166534;margin-bottom:6px}
+  .vs-block .vs-text{font-size:13px;line-height:1.5;color:#14532d}
+  .vs-block .vs-text strong{color:#15803d;font-weight:700}
+
+  .foot{color:#94a3b8;font-size:12px;margin-top:32px;text-align:center;padding:0 20px;line-height:1.6}
+
+  @media(max-width:640px){
+    .cards-grid{grid-template-columns:1fr}
+    .hero-grid{grid-template-columns:1fr 1fr}
+    .collapsible-inner{padding:0 16px 16px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">
+      <span>TENET</span>
+      <span class="logo-sub">T4L vs конкуренты</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-hero">
+    <h1>TENET T4L: сильные стороны на фоне слабых мест конкурентов</h1>
+  </div>
+
+  <!-- БЛОК ПРЕИМУЩЕСТВ T4L -->
+  <div class="hero-block">
+    <h2>Что сильно у TENET T4L</h2>
+    <div class="hero-grid">
+      <div class="hero-item">
+        <div class="hi-label">Клиренс</div>
+        <div class="hi-value">203 мм</div>
+        <div class="hi-note">У Azimut — 208 мм (но балка сзади), у Jolion — 190, у Vesta — 178, у Dashing — 160</div>
+      </div>
+      <div class="hero-item">
+        <div class="hi-label">Багажник</div>
+        <div class="hi-value">475 л</div>
+        <div class="hi-note">Больше, чем у Jolion (337 л), X50/X50+ (330 л), CS35 Plus (403 л)</div>
+      </div>
+      <div class="hero-item">
+        <div class="hi-label">Задняя подвеска</div>
+        <div class="hi-value">Независимая</div>
+        <div class="hi-note">Пружинная, рычажная — против полузависимой балки у Azimut, Vesta, X50, X50+, CS35 Plus</div>
+      </div>
+      <div class="hero-item">
+        <div class="hi-label">Крутящий момент</div>
+        <div class="hi-value">210 Нм</div>
+        <div class="hi-note">Больше, чем у Vesta (170/189 Нм), M6 (202 Нм), X50 (152 Нм), Azimut 1.6 (154 Нм)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- СВОРАЧИВАЕМЫЙ БЛОК: ГАБАРИТЫ -->
+  <div class="collapsible-section">
+    <button class="collapsible-btn" onclick="toggleSection(this)">
+      <span>Сравнение габаритов</span>
+      <span class="toggle-icon">▼</span>
+    </button>
+    <div class="collapsible-content">
+      <div class="collapsible-inner">
+        <div class="hint-text">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          Нажмите на две модели в таблице, чтобы сравнить их показатели (зеленый — больше, красный — меньше).
+        </div>
+        <table class="data-table" id="dimensions-table">
+          <thead>
+            <tr>
+              <th>Модель</th>
+              <th>Длина, мм</th>
+              <th>Ширина, мм</th>
+              <th>Высота, мм</th>
+              <th>Клиренс, мм</th>
+              <th>Багажник, л</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr onclick="selectRow(this)"><td>TENET T4L</td><td>4506</td><td>1828</td><td>1701</td><td>203</td><td>475</td></tr>
+            <tr onclick="selectRow(this)"><td>Haval Jolion</td><td>4472</td><td>1874</td><td>1581</td><td>190</td><td>337</td></tr>
+            <tr onclick="selectRow(this)"><td>Lada Azimut</td><td>4416</td><td>1838</td><td>1607</td><td>208</td><td>508</td></tr>
+            <tr onclick="selectRow(this)"><td>Jeland J6</td><td>4550</td><td>1860</td><td>1690</td><td>176</td><td>480</td></tr>
+            <tr onclick="selectRow(this)"><td>Belgee X50</td><td>4300</td><td>1790</td><td>1620</td><td>180</td><td>330</td></tr>
+            <tr onclick="selectRow(this)"><td>Belgee X50+</td><td>4300</td><td>1790</td><td>1620</td><td>182</td><td>330</td></tr>
+            <tr onclick="selectRow(this)"><td>Lada Vesta</td><td>4410</td><td>1764</td><td>1497</td><td>178</td><td>480</td></tr>
+            <tr onclick="selectRow(this)"><td>Jetour Dashing</td><td>4590</td><td>1685</td><td>1690</td><td>160</td><td>486</td></tr>
+            <tr onclick="selectRow(this)"><td>Changan CS35 Plus</td><td>4330</td><td>1825</td><td>1660</td><td>180</td><td>403</td></tr>
+            <tr onclick="selectRow(this)"><td>Tenet Plus L4</td><td>4505</td><td>1820</td><td>1635</td><td>166</td><td>458</td></tr>
+            <tr onclick="selectRow(this)"><td>Haval M6</td><td>4645</td><td>1830</td><td>1690</td><td>170</td><td>808</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- СВОРАЧИВАЕМЫЙ БЛОК: ТЕХНИЧЕСКИЕ ХАРАКТЕРИСТИКИ -->
+  <div class="collapsible-section">
+    <button class="collapsible-btn" onclick="toggleSection(this)">
+      <span>Технические характеристики (Мотор, КПП, Подвеска)</span>
+      <span class="toggle-icon">▼</span>
+    </button>
+    <div class="collapsible-content">
+      <div class="collapsible-inner">
+        <div class="hint-text">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          Нажмите на две модели в таблице, чтобы сравнить мощность, момент и клиренс (зеленый — больше, красный — меньше).
+        </div>
+        <table class="data-table" id="tech-table">
+          <thead>
+            <tr>
+              <th>Модель</th>
+              <th>Мощность, л.с.</th>
+              <th>Крутящий момент, Нм</th>
+              <th>Коробка передач</th>
+              <th>Задняя подвеска</th>
+              <th>Клиренс, мм</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr onclick="selectTechRow(this)">
+              <td>TENET T4L</td>
+              <td data-value="147">147</td>
+              <td data-value="210">210</td>
+              <td>6DCT</td>
+              <td>Независимая</td>
+              <td data-value="203">203</td>
+            </tr>
+            <tr onclick="selectTechRow(this)">
+              <td>Haval Jolion</td>
+              <td data-value="150">150</td>
+              <td data-value="210">210</td>
+              <td>7DCT</td>
+              <td>Полузависимая</td>
+              <td data-value="190">190</td>
+            </tr>
+            <tr onclick="selectTechRow(this)">
+              <td>Lada Azimut 1.6 MT</td>
+              <td data-value="120">120</td>
+              <td data-value="154">154</td>
+              <td>6MT</td>
+              <td>Полузависимая</td>
+              <td data-value="208">208</td>
+            </tr>
+            <tr onclick="selectTechRow(this)">
+              <td>Lada Azimut 1.8 CVT</td>
+              <td data-value="132">132</td>
+              <td data-value="175">175</td>
+              <td>CVT (WLY CVT18)</td>
+              <td>Полузависимая</td>
+              <td data-value="208">208</td>
+            </tr>
+            <tr onclick="selectTechRow(this)">
+              <td>Jeland J6</td>
+              <td data-value="150">150</td>
+              <td data-value="275">275 (в топе)</td>
+              <td>7DCT</td>
+              <td>Независимая</td>
+              <td data-value="176">176</td>
+            </tr>
+            <tr onclick="selectTechRow(this)">
+              <td>Belgee X50</td>
+              <td data-value="122">122</td>
+              <td data-value="152">152</td>
+              <td>6AT</td>
+              <td>Полузависимая</td>
+              <td data-value="180">180</td>
+            </tr>
+            <tr onclick="selectTechRow(this)">
+              <td>Belgee X50+</td>
+              <td data-value="147">147</td>
+              <td data-value="270">270</td>
+              <td>7DCT</td>
+              <td>Полузависимая</td>
+              <td data-value="182">182</td>
+            </tr>
+            <tr onclick="selectTechRow(this)">
+              <td>Lada Vesta</td>
+              <td data-value="122">122</td>
+              <td data-value="170">170</td>
+              <td>MT / AT</td>
+              <td>Полузависимая</td>
+              <td data-value="178">178</td>
+            </tr>
+            <tr onclick="selectTechRow(this)">
+              <td>Jetour Dashing</td>
+              <td data-value="147">147</td>
+              <td data-value="210">210</td>
+              <td>6DCT</td>
+              <td>Независимая</td>
+              <td data-value="160">160</td>
+            </tr>
+            <tr onclick="selectTechRow(this)">
+              <td>Changan CS35 Plus</td>
+              <td data-value="150">150</td>
+              <td data-value="255">255</td>
+              <td>7DCT</td>
+              <td>Полузависимая</td>
+              <td data-value="180">180</td>
+            </tr>
+            <tr onclick="selectTechRow(this)">
+              <td>Tenet Plus L4</td>
+              <td data-value="147">147</td>
+              <td data-value="225">225</td>
+              <td>6DCT</td>
+              <td>Полузависимая</td>
+              <td data-value="166">166</td>
+            </tr>
+            <tr onclick="selectTechRow(this)">
+              <td>Haval M6</td>
+              <td data-value="143">143</td>
+              <td data-value="202">202</td>
+              <td>6MT / 7DCT</td>
+              <td>Независимая</td>
+              <td data-value="170">170</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- Haval Jolion -->
+    <article class="car-card">
+      <div class="card-top">
+        <h2 class="car-name">Haval Jolion</h2>
+        <p class="car-sub">1.5T · 150 л.с. · 7DCT</p>
+      </div>
+      <div class="tech-block">
+        <div class="tech-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Технически слабее T4L
+        </div>
+        <div class="tech-row"><span class="tech-param">Задняя подвеска</span><span class="tech-comp">Полузависимая (торсионная балка) <span class="arrow">vs</span> <span class="t4l-val">независимая</span></span></div>
+        <div class="tech-row"><span class="tech-param">Багажник</span><span class="tech-comp">337 л <span class="arrow">vs</span> <span class="t4l-val">475 л</span></span></div>
+        <div class="tech-row"><span class="tech-param">Клиренс</span><span class="tech-comp">190 мм <span class="arrow">vs</span> <span class="t4l-val">203 мм</span></span></div>
+        <div class="tech-row"><span class="tech-param">Крутящий момент</span><span class="tech-comp">210 Нм <span class="arrow">=</span> <span class="t4l-val">210 Нм</span> (паритет)</span></div>
+      </div>
+      <div class="defects-section">
+        <button class="defects-toggle" onclick="toggleDefects(this)">
+          <span>⚠ Реальные проблемы владельцев</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="defects-content">
+          <div class="defects-inner">
+            <div class="defect-category">
+              <div class="defect-cat-title">Безопасность и динамика</div>
+              <div class="defect-item"><span class="defect-name">Задержка педали газа:</span> пауза 2–5 сек смертельно опасна при обгонах, машина «думает», когда нужно быстро ускориться.</div>
+              <div class="defect-item"><span class="defect-name">«Чихи» турбины:</span> самопроизвольный сброс давления вызывает разрыв тяги, машина «клюет носом» и дергается.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Кузов и ЛКП</div>
+              <div class="defect-item"><span class="defect-name">Отсутствие оцинковки:</span> крыша и «стаканы» быстро ржавеют, сколы требуют немедленного антикора.</div>
+              <div class="defect-item"><span class="defect-name">Тонкое ЛКП:</span> менее 100 микрон, краска легко протирается до металла, теряя товарный вид.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Двигатель</div>
+              <div class="defect-item"><span class="defect-name">Ресурс ГРМ:</span> цепь растягивается к 100 тыс. км, грозит дорогим ремонтом и загнутыми клапанами.</div>
+              <div class="defect-item"><span class="defect-name">Риск задиров:</span> в цилиндрах на 130–160 тыс. км возможна капиталка двигателя.</div>
+              <div class="defect-item"><span class="defect-name">Нет гидрокомпенсаторов:</span> на версии 143 л.с. требуется сложная процедура подбора толкателей.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Трансмиссия</div>
+              <div class="defect-item"><span class="defect-name">Сцепления в масляной ванне:</span> риск загрязнения, замена каждые 30–40 тыс. км.</div>
+              <div class="defect-item"><span class="defect-name">Нелинейная работа РКПП:</span> откаты при трогании, дискомфорт и опасные ситуации при обгоне.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Салон и ходовая</div>
+              <div class="defect-item"><span class="defect-name">Тонкая набивка сидений:</span> деформация кресел в первые месяцы эксплуатации.</div>
+              <div class="defect-item"><span class="defect-name">Стойки стабилизатора:</span> ресурс 15–20 тыс. км, частые визиты в сервис.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Электрика и рулевое</div>
+              <div class="defect-item"><span class="defect-name">Глюки проводки:</span> перетирается в дверях, отказывают ABS, ESP, камеры и парктроники.</div>
+              <div class="defect-item"><span class="defect-name">Дефекты ЭУР:</span> стуки в колонке, риск «закусывания» руля на ходу.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vs-block">
+        <div class="vs-title">Против T4L</div>
+        <p class="vs-text"><strong>T4L</strong> даёт независимую заднюю подвеску против балки, <strong>475 л</strong> багажника против 337 л и <strong>203 мм</strong> клиренса против 190 мм — без «задумчивого» робота и проблем с коррозией.</p>
+      </div>
+    </article>
+
+    <!-- Lada Azimut -->
+    <article class="car-card">
+      <div class="card-top">
+        <h2 class="car-name">Lada Azimut</h2>
+        <p class="car-sub">1.6 · 120 л.с. · 6MT / 1.8 · 132 л.с. · CVT</p>
+      </div>
+      <div class="tech-block">
+        <div class="tech-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Технически слабее T4L
+        </div>
+        <div class="tech-row"><span class="tech-param">Задняя подвеска</span><span class="tech-comp">Полузависимая (торсионная балка) <span class="arrow">vs</span> <span class="t4l-val">независимая</span></span></div>
+        <div class="tech-row"><span class="tech-param">Мощность</span><span class="tech-comp">120 л.с. (1.6) / 132 л.с. (1.8) <span class="arrow">vs</span> <span class="t4l-val">147 л.с.</span></span></div>
+        <div class="tech-row"><span class="tech-param">Крутящий момент</span><span class="tech-comp">154 Нм (1.6) / 175 Нм (1.8) <span class="arrow">vs</span> <span class="t4l-val">210 Нм</span></span></div>
+        <div class="tech-row"><span class="tech-param">Клиренс</span><span class="tech-comp"><span class="win">208 мм</span> <span class="arrow">vs</span> <span class="t4l-val">203 мм</span> (у Azimut выше)</span></div>
+        <div class="tech-row"><span class="tech-param">Коробка</span><span class="tech-comp">6MT (1.6) / WLY CVT18 (1.8) <span class="arrow">vs</span> <span class="t4l-val">6DCT</span></span></div>
+      </div>
+      <div class="defects-section">
+        <button class="defects-toggle" onclick="toggleDefects(this)">
+          <span>⚠ Реальные проблемы владельцев</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="defects-content">
+          <div class="defects-inner">
+            <div class="defect-category">
+              <div class="defect-cat-title">Коробка WLY CVT18 (версия 1.8)</div>
+              <div class="defect-item"><span class="defect-name">Наследие Chery:</span> этот вариатор ставился на Chery, но марка отказалась от него из-за проблем с надёжностью.</div>
+              <div class="defect-item"><span class="defect-name">Малый ресурс:</span> выход из строя на пробегах 25–50 тыс. км, требует дорогого ремонта или замены.</div>
+              <div class="defect-item"><span class="defect-name">Слабая втулка масляного насоса:</span> её износ ведёт к падению давления и ускоренному износу ремня и конусов.</div>
+              <div class="defect-item"><span class="defect-name">Чувствительность к маслу:</span> требует замены каждые 40 тыс. км, иначе ресурс резко падает.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Двигатель и динамика</div>
+              <div class="defect-item"><span class="defect-name">Слабая динамика 1.6:</span> 120 л.с. и 154 Нм — разгон до 100 км/ч за 12,7 сек, заметно медленнее турбо-конкурентов.</div>
+              <div class="defect-item"><span class="defect-name">Нет полного привода:</span> ограниченная проходимость даже опционально.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Кузов и салон</div>
+              <div class="defect-item"><span class="defect-name">Детские болезни:</span> сборка и электроника новинки, статистики надёжности нет, первые владельцы — тестировщики.</div>
+              <div class="defect-item"><span class="defect-name">Шумоизоляция:</span> качество отделки — предмет жалоб первых владельцев.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vs-block">
+        <div class="vs-title">Против T4L</div>
+        <p class="vs-text"><strong>T4L</strong> мощнее (147 л.с. против 120–132), с моментом 210 Нм против 154–175, независимой подвеской и <strong>предсказуемым 6DCT</strong> вместо проблемного вариатора WLY CVT18.</p>
+      </div>
+    </article>
+
+    <!-- Jeland J6 -->
+    <article class="car-card">
+      <div class="card-top">
+        <h2 class="car-name">Jeland J6</h2>
+        <p class="car-sub">1.6T · 150 л.с. · 7DCT · 4WD</p>
+      </div>
+      <div class="tech-block">
+        <div class="tech-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Технически слабее T4L
+        </div>
+        <div class="tech-row"><span class="tech-param">Клиренс</span><span class="tech-comp">176 мм <span class="arrow">vs</span> <span class="t4l-val">203 мм</span></span></div>
+        <div class="tech-row"><span class="tech-param">Багажник</span><span class="tech-comp"><span class="win">480 л</span> <span class="arrow">vs</span> <span class="t4l-val">475 л</span> (у J6 чуть больше)</span></div>
+        <div class="tech-row"><span class="tech-param">Крутящий момент</span><span class="tech-comp"><span class="win">275 Нм (в топе)</span> <span class="arrow">vs</span> <span class="t4l-val">210 Нм</span> (у J6 выше)</span></div>
+        <div class="tech-row"><span class="tech-param">Задняя подвеска</span><span class="tech-comp">Независимая <span class="arrow">=</span> <span class="t4l-val">независимая</span> (паритет)</span></div>
+      </div>
+      <div class="defects-section">
+        <button class="defects-toggle" onclick="toggleDefects(this)">
+          <span>⚠ Реальные проблемы владельцев</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="defects-content">
+          <div class="defects-inner">
+            <div class="defect-category">
+              <div class="defect-cat-title">Кузов и ЛКП</div>
+              <div class="defect-item"><span class="defect-name">Тонкая сталь:</span> крыша прогибается «как фольга», машину уводит, сход-развал не помогает.</div>
+              <div class="defect-item"><span class="defect-name">Кривая сборка:</span> неровная установка задних колёс, разные зазоры провоцируют неравномерный износ шин.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Электроника</div>
+              <div class="defect-item"><span class="defect-name">Глючный TPMS:</span> постоянные ложные срабатывания датчика давления в шинах.</div>
+              <div class="defect-item"><span class="defect-name">Программные баги:</span> глюки бесключевого доступа, отказ систем.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Климат и салон</div>
+              <div class="defect-item"><span class="defect-name">Шумный климат:</span> климат-контроль работает с посторонними звуками, вызывая дискомфорт.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vs-block">
+        <div class="vs-title">Против T4L</div>
+        <p class="vs-text"><strong>T4L</strong> даёт 203 мм клиренса против 176 мм и нормально работающую электронику без визитов к дилеру каждую неделю.</p>
+      </div>
+    </article>
+
+    <!-- Belgee X50 -->
+    <article class="car-card">
+      <div class="card-top">
+        <h2 class="car-name">Belgee X50</h2>
+        <p class="car-sub">1.5 · 122 л.с. · 6AT</p>
+      </div>
+      <div class="tech-block">
+        <div class="tech-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Технически слабее T4L
+        </div>
+        <div class="tech-row"><span class="tech-param">Задняя подвеска</span><span class="tech-comp">Полузависимая <span class="arrow">vs</span> <span class="t4l-val">независимая</span></span></div>
+        <div class="tech-row"><span class="tech-param">Мощность</span><span class="tech-comp">122 л.с. <span class="arrow">vs</span> <span class="t4l-val">147 л.с.</span></span></div>
+        <div class="tech-row"><span class="tech-param">Крутящий момент</span><span class="tech-comp">152 Нм <span class="arrow">vs</span> <span class="t4l-val">210 Нм</span></span></div>
+        <div class="tech-row"><span class="tech-param">Клиренс</span><span class="tech-comp">180 мм <span class="arrow">vs</span> <span class="t4l-val">203 мм</span></span></div>
+        <div class="tech-row"><span class="tech-param">Багажник</span><span class="tech-comp">330 л <span class="arrow">vs</span> <span class="t4l-val">475 л</span></span></div>
+      </div>
+      <div class="defects-section">
+        <button class="defects-toggle" onclick="toggleDefects(this)">
+          <span>⚠ Реальные проблемы владельцев</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="defects-content">
+          <div class="defects-inner">
+            <div class="defect-category">
+              <div class="defect-cat-title">Безопасность и управление</div>
+              <div class="defect-item"><span class="defect-name">Слабая тормозная система:</span> перегрев и «плывучесть» после пары интенсивных торможений, износ дисков каждые 20 тыс. км.</div>
+              <div class="defect-item"><span class="defect-name">Курсовая устойчивость:</span> недостаточная, машину «кинет» в поворот на трассе, риск заноса.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Ходовые качества и двигатель</div>
+              <div class="defect-item"><span class="defect-name">Плохая резина:</span> заводской китайский комплект не держит дорогу, требует замены сразу.</div>
+              <div class="defect-item"><span class="defect-name">Трехцилиндровый мотор:</span> вибрации при 1500–2000 об/мин, ускоряющие износ опор двигателя.</div>
+              <div class="defect-item"><span class="defect-name">Ресурс ГРМ:</span> обрыв ремня к 40 тыс. км грозит катастрофической поломкой.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Трансмиссия</div>
+              <div class="defect-item"><span class="defect-name">Проблемы с АКПП:</span> после 100 тыс. км требуется замена сцепления и мехатроника.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Кузов, салон и комфорт</div>
+              <div class="defect-item"><span class="defect-name">Коррозия:</span> открытые ржавчины на багажнике уже в первый год.</div>
+              <div class="defect-item"><span class="defect-name">Дешевые материалы:</span> пластик быстро царапается, низкая остаточная стоимость.</div>
+              <div class="defect-item"><span class="defect-name">Минимальный багажник:</span> места хватает только на пару чемоданов, машина исключительно городская.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vs-block">
+        <div class="vs-title">Против T4L</div>
+        <p class="vs-text"><strong>T4L</strong> мощнее (147 против 122), с моментом 210 против 152 Нм, независимой подвеской и багажником 475 против 330 л.</p>
+      </div>
+    </article>
+
+    <!-- Belgee X50+ -->
+    <article class="car-card">
+      <div class="card-top">
+        <h2 class="car-name">Belgee X50+</h2>
+        <p class="car-sub">1.5T · 147 л.с. · 7DCT</p>
+      </div>
+      <div class="tech-block">
+        <div class="tech-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Технически слабее T4L
+        </div>
+        <div class="tech-row"><span class="tech-param">Задняя подвеска</span><span class="tech-comp">Полузависимая (балка) <span class="arrow">vs</span> <span class="t4l-val">независимая</span></span></div>
+        <div class="tech-row"><span class="tech-param">Клиренс</span><span class="tech-comp">182 мм <span class="arrow">vs</span> <span class="t4l-val">203 мм</span></span></div>
+        <div class="tech-row"><span class="tech-param">Багажник</span><span class="tech-comp">330 л <span class="arrow">vs</span> <span class="t4l-val">475 л</span></span></div>
+        <div class="tech-row"><span class="tech-param">Крутящий момент</span><span class="tech-comp"><span class="win">270 Нм</span> <span class="arrow">vs</span> <span class="t4l-val">210 Нм</span> (у X50+ выше)</span></div>
+      </div>
+      <div class="defects-section">
+        <button class="defects-toggle" onclick="toggleDefects(this)">
+          <span>⚠ Реальные проблемы владельцев</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="defects-content">
+          <div class="defects-inner">
+            <div class="defect-category">
+              <div class="defect-cat-title">Трансмиссия и двигатель</div>
+              <div class="defect-item"><span class="defect-name">Заторможенная реакция:</span> робот плохо дружит с мотором, раздражает в пробках и при обгонах.</div>
+              <div class="defect-item"><span class="defect-name">Спортивный режим:</span> держит только высокие обороты, вызывая дискомфорт и повышенный расход.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Мультимедиа и климат</div>
+              <div class="defect-item"><span class="defect-name">Нет Android Auto:</span> глюки с подключением Android-смартфонов из коробки.</div>
+              <div class="defect-item"><span class="defect-name">Климат-контроль:</span> «врубает кондей — холодно, поднимаешь температуру — жаришься».</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Качество сборки</div>
+              <div class="defect-item"><span class="defect-name">Вода под ковролином:</span> со стороны пассажира уже через две недели, грозит коррозией и плесенью.</div>
+              <div class="defect-item"><span class="defect-name">Жесткий пластик:</span> отделка багажника царапает груз и создаёт ощущение дешевизны.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vs-block">
+        <div class="vs-title">Против T4L</div>
+        <p class="vs-text"><strong>T4L</strong> с тем же 1.5T и 6DCT даёт 475 л багажника против 330 л, 203 мм клиренса против 182 и независимую подвеску.</p>
+      </div>
+    </article>
+
+    <!-- Lada Vesta -->
+    <article class="car-card">
+      <div class="card-top">
+        <h2 class="car-name">Lada Vesta</h2>
+        <p class="car-sub">1.8 · 122 л.с. · MT/AT</p>
+      </div>
+      <div class="tech-block">
+        <div class="tech-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Технически слабее T4L
+        </div>
+        <div class="tech-row"><span class="tech-param">Тип кузова</span><span class="tech-comp">Седан / универсал <span class="arrow">vs</span> <span class="t4l-val">кроссовер</span></span></div>
+        <div class="tech-row"><span class="tech-param">Клиренс</span><span class="tech-comp">178 мм <span class="arrow">vs</span> <span class="t4l-val">203 мм</span></span></div>
+        <div class="tech-row"><span class="tech-param">Мощность</span><span class="tech-comp">122 л.с. <span class="arrow">vs</span> <span class="t4l-val">147 л.с.</span></span></div>
+        <div class="tech-row"><span class="tech-param">Крутящий момент</span><span class="tech-comp">170 Нм <span class="arrow">vs</span> <span class="t4l-val">210 Нм</span></span></div>
+        <div class="tech-row"><span class="tech-param">Задняя подвеска</span><span class="tech-comp">Полузависимая <span class="arrow">vs</span> <span class="t4l-val">независимая</span></span></div>
+      </div>
+      <div class="defects-section">
+        <button class="defects-toggle" onclick="toggleDefects(this)">
+          <span>⚠ Реальные проблемы владельцев</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="defects-content">
+          <div class="defects-inner">
+            <div class="defect-category">
+              <div class="defect-cat-title">Электроника и запчасти</div>
+              <div class="defect-item"><span class="defect-name">Глюки «мозгов»:</span> ошибка по датчику педали тормоза, риск не завестись и опасность при торможении.</div>
+              <div class="defect-item"><span class="defect-name">Датчик коленвала:</span> отказ приводит к тому, что двигатель «троит», машина не заводится.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Безопасность и динамика</div>
+              <div class="defect-item"><span class="defect-name">Отсутствие ABS/ESP:</span> на многих версиях приводит к заносу и высокому риску ДТП.</div>
+              <div class="defect-item"><span class="defect-name">Нет запчастей:</span> низкая ремонтопригодность, машина простаивает в сервисе.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Двигатель и кузов</div>
+              <div class="defect-item"><span class="defect-name">Слабый 1.8:</span> задиры и шумы, потеря тяги и дорогостоящий ремонт.</div>
+              <div class="defect-item"><span class="defect-name">Сюрпризы багажника:</span> глюки с открытием, риск кражи груза.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Ходовая и салон</div>
+              <div class="defect-item"><span class="defect-name">Амортизаторы:</span> проблемы со стойками ухудшают управляемость и комфорт.</div>
+              <div class="defect-item"><span class="defect-name">Пластик:</span> низкое качество отделки, сверчки и потеря товарного вида.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vs-block">
+        <div class="vs-title">Против T4L</div>
+        <p class="vs-text"><strong>T4L</strong> — это кроссовер с 203 мм клиренса против 178 мм, мощнее (147 против 122 л.с.) и с независимой задней подвеской.</p>
+      </div>
+    </article>
+
+    <!-- Jetour Dashing -->
+    <article class="car-card">
+      <div class="card-top">
+        <h2 class="car-name">Jetour Dashing</h2>
+        <p class="car-sub">1.5T · 147 л.с. · 6DCT</p>
+      </div>
+      <div class="tech-block">
+        <div class="tech-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Технически слабее T4L
+        </div>
+        <div class="tech-row"><span class="tech-param">Клиренс</span><span class="tech-comp">160 мм <span class="arrow">vs</span> <span class="t4l-val">203 мм</span></span></div>
+        <div class="tech-row"><span class="tech-param">Крутящий момент</span><span class="tech-comp">210 Нм <span class="arrow">=</span> <span class="t4l-val">210 Нм</span> (паритет)</span></div>
+        <div class="tech-row"><span class="tech-param">Багажник</span><span class="tech-comp"><span class="win">486 л</span> <span class="arrow">vs</span> <span class="t4l-val">475 л</span> (у Dashing чуть больше)</span></div>
+        <div class="tech-row"><span class="tech-param">Задняя подвеска</span><span class="tech-comp">Независимая <span class="arrow">=</span> <span class="t4l-val">независимая</span> (паритет)</span></div>
+      </div>
+      <div class="defects-section">
+        <button class="defects-toggle" onclick="toggleDefects(this)">
+          <span>⚠ Реальные проблемы владельцев</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="defects-content">
+          <div class="defects-inner">
+            <div class="defect-category">
+              <div class="defect-cat-title">Управляемость и безопасность</div>
+              <div class="defect-item"><span class="defect-name">Валкий руль:</span> крены и вялая реакция, риск заноса при резком маневре.</div>
+              <div class="defect-item"><span class="defect-name">ABS и ESP:</span> непредсказуемая работа, опасность при экстренном торможении.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Динамика и двигатель</div>
+              <div class="defect-item"><span class="defect-name">Провалы педали газа:</span> задержки создают опасные ситуации при обгонах.</div>
+              <div class="defect-item"><span class="defect-name">Недостаточная динамика:</span> 150 л.с. не хватает для быстрого разгона.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Ходовая и комфорт</div>
+              <div class="defect-item"><span class="defect-name">Жесткая подвеска:</span> непрогретая ходовая трясет на неровностях.</div>
+              <div class="defect-item"><span class="defect-name">Низкий ресурс расходников:</span> замена каждые 30–50 тыс. км.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Электроника и салон</div>
+              <div class="defect-item"><span class="defect-name">Сбои электроники:</span> глюки, отказ систем, разряженный АКБ.</div>
+              <div class="defect-item"><span class="defect-name">Недовод двери:</span> плохой обзор, риск на парковке.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vs-block">
+        <div class="vs-title">Против T4L</div>
+        <p class="vs-text"><strong>T4L</strong> даёт 203 мм клиренса против 160 мм и не требует антикоррозийной обработки днища в первый же год.</p>
+      </div>
+    </article>
+
+    <!-- Changan CS35 Plus -->
+    <article class="car-card">
+      <div class="card-top">
+        <h2 class="car-name">Changan CS35 Plus</h2>
+        <p class="car-sub">1.4T · 150 л.с. · 7DCT</p>
+      </div>
+      <div class="tech-block">
+        <div class="tech-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Технически слабее T4L
+        </div>
+        <div class="tech-row"><span class="tech-param">Задняя подвеска</span><span class="tech-comp">Полузависимая (торсионная) <span class="arrow">vs</span> <span class="t4l-val">независимая</span></span></div>
+        <div class="tech-row"><span class="tech-param">Клиренс</span><span class="tech-comp">180 мм <span class="arrow">vs</span> <span class="t4l-val">203 мм</span></span></div>
+        <div class="tech-row"><span class="tech-param">Багажник</span><span class="tech-comp">403 л <span class="arrow">vs</span> <span class="t4l-val">475 л</span></span></div>
+        <div class="tech-row"><span class="tech-param">Крутящий момент</span><span class="tech-comp"><span class="win">255 Нм</span> <span class="arrow">vs</span> <span class="t4l-val">210 Нм</span> (у CS35 Plus выше)</span></div>
+      </div>
+      <div class="defects-section">
+        <button class="defects-toggle" onclick="toggleDefects(this)">
+          <span>⚠ Реальные проблемы владельцев</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="defects-content">
+          <div class="defects-inner">
+            <div class="defect-category">
+              <div class="defect-cat-title">Двигатель и трансмиссия</div>
+              <div class="defect-item"><span class="defect-name">Пинающийся робот:</span> 7DCT начинает дергаться на 15–30 тыс. км, требуя калибровки или ремонта сцепления.</div>
+              <div class="defect-item"><span class="defect-name">Задержки и рывки:</span> при переключении создают дискомфорт и опасность при обгоне.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Подвеска и рулевое</div>
+              <div class="defect-item"><span class="defect-name">Стуки рулевого:</span> жесткая подвеска и стуки механизма на 30–50 тыс. км.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Электроника</div>
+              <div class="defect-item"><span class="defect-name">Сбои систем:</span> отказ TPMS, камеры и дистанционного запуска.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Качество и эргономика</div>
+              <div class="defect-item"><span class="defect-name">Слабая защита:</span> подкапотное пространство не защищено от грязи, разъёмы корродируют.</div>
+              <div class="defect-item"><span class="defect-name">Экономия на мелочах:</span> капот без упора, тесный бардачок создают неудобство.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vs-block">
+        <div class="vs-title">Против T4L</div>
+        <p class="vs-text"><strong>T4L</strong> с независимой подвеской и багажником 475 л против 403 л не заставляет мириться с балкой и тесным салоном.</p>
+      </div>
+    </article>
+
+    <!-- Tenet Plus L4 -->
+    <article class="car-card">
+      <div class="card-top">
+        <h2 class="car-name">Tenet Plus L4</h2>
+        <p class="car-sub">1.5T · 147 л.с. · 6DCT</p>
+      </div>
+      <div class="tech-block">
+        <div class="tech-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Технически слабее T4L
+        </div>
+        <div class="tech-row"><span class="tech-param">Клиренс</span><span class="tech-comp">166 мм <span class="arrow">vs</span> <span class="t4l-val">203 мм</span></span></div>
+        <div class="tech-row"><span class="tech-param">Задняя подвеска</span><span class="tech-comp">Полузависимая (балка) <span class="arrow">vs</span> <span class="t4l-val">независимая</span></span></div>
+        <div class="tech-row"><span class="tech-param">Багажник</span><span class="tech-comp">458 л <span class="arrow">vs</span> <span class="t4l-val">475 л</span></span></div>
+        <div class="tech-row"><span class="tech-param">Крутящий момент</span><span class="tech-comp"><span class="win">225 Нм</span> <span class="arrow">vs</span> <span class="t4l-val">210 Нм</span> (у Plus L4 чуть выше)</span></div>
+      </div>
+      <div class="defects-section">
+        <button class="defects-toggle" onclick="toggleDefects(this)">
+          <span>⚠ Реальные проблемы владельцев</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="defects-content">
+          <div class="defects-inner">
+            <div class="defect-category">
+              <div class="defect-cat-title">Оснащение и комфорт</div>
+              <div class="defect-item"><span class="defect-name">Кондиционер вместо климата:</span> нет режима «Авто», постоянная ручная регулировка.</div>
+              <div class="defect-item"><span class="defect-name">Урезанная поддержка:</span> поясничная регулировка сиденья ограничена, дискомфорт в дальних поездках.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Трансмиссия и салон</div>
+              <div class="defect-item"><span class="defect-name">Задумчивый робот:</span> задержки при старте создают неудобство в городе.</div>
+              <div class="defect-item"><span class="defect-name">Дешевый пластик:</span> не притворяется дорогим, создавая ощущение экономии.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vs-block">
+        <div class="vs-title">Против T4L</div>
+        <p class="vs-text"><strong>T4L</strong> даёт 203 мм клиренса против 166 мм, независимую подвеску и полноценный климат-контроль за меньшие деньги.</p>
+      </div>
+    </article>
+
+    <!-- Haval M6 -->
+    <article class="car-card">
+      <div class="card-top">
+        <h2 class="car-name">Haval M6</h2>
+        <p class="car-sub">1.5T · 143 л.с. · 6MT/7DCT</p>
+      </div>
+      <div class="tech-block">
+        <div class="tech-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Технически слабее T4L
+        </div>
+        <div class="tech-row"><span class="tech-param">Клиренс</span><span class="tech-comp">170 мм <span class="arrow">vs</span> <span class="t4l-val">203 мм</span></span></div>
+        <div class="tech-row"><span class="tech-param">Мощность</span><span class="tech-comp">143 л.с. <span class="arrow">vs</span> <span class="t4l-val">147 л.с.</span></span></div>
+        <div class="tech-row"><span class="tech-param">Крутящий момент</span><span class="tech-comp">202 Нм <span class="arrow">vs</span> <span class="t4l-val">210 Нм</span></span></div>
+        <div class="tech-row"><span class="tech-param">Багажник</span><span class="tech-comp"><span class="win">808 л</span> <span class="arrow">vs</span> <span class="t4l-val">475 л</span> (у M6 значительно больше)</span></div>
+      </div>
+      <div class="defects-section">
+        <button class="defects-toggle" onclick="toggleDefects(this)">
+          <span>⚠ Реальные проблемы владельцев</span>
+          <span class="toggle-icon">▼</span>
+        </button>
+        <div class="defects-content">
+          <div class="defects-inner">
+            <div class="defect-category">
+              <div class="defect-cat-title">Динамика и управление</div>
+              <div class="defect-item"><span class="defect-name">Задержка педали:</span> пауза 0.5 сек опасна при обгоне.</div>
+              <div class="defect-item"><span class="defect-name">Слабый мотор:</span> разгон до 100 км/ч — 13 секунд, нехватка тяги с грузом.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Зимняя адаптация и кузов</div>
+              <div class="defect-item"><span class="defect-name">Нет обогрева стекла:</span> отсутствует стеклоомыватель, плохой обзор зимой.</div>
+              <div class="defect-item"><span class="defect-name">Проблемы с дверями:</span> плохо закрываются, открытые пороги пропускают грязь в салон.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Эргономика и мультимедиа</div>
+              <div class="defect-item"><span class="defect-name">Скудное оснащение:</span> жесткий пластик и отсутствие привычных функций.</div>
+              <div class="defect-item"><span class="defect-name">Проблемы с Android Auto:</span> подключение работает с перебоями.</div>
+            </div>
+            <div class="defect-category">
+              <div class="defect-cat-title">Тормоза и рулевое</div>
+              <div class="defect-item"><span class="defect-name">Вибрация при торможении:</span> на 90–120 км/ч, риск ДТП и замена дисков.</div>
+              <div class="defect-item"><span class="defect-name">Гул гидроусилителя:</span> постоянный шум, дорогостоящий ремонт.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vs-block">
+        <div class="vs-title">Против T4L</div>
+        <p class="vs-text"><strong>T4L</strong> с клиренсом 203 мм против 170 мм и моментом 210 Нм против 202 Нм не вибрирует при торможении и не гудит в руль.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="foot">Источники: отзывы владельцев на Drom.ru, Auto.ru, экспертизы Motor.ru, За рулём, Carexpo, RBC Autonews, официальные страницы характеристик. Данные актуальны на декабрь 2026 г.</p>
+</main>
+
+<script>
+  function toggleSection(btn) {
+    btn.classList.toggle('open');
+    var content = btn.nextElementSibling;
+    content.classList.toggle('open');
+  }
+
+  function toggleDefects(btn) {
+    btn.classList.toggle('open');
+    var content = btn.nextElementSibling;
+    content.classList.toggle('open');
+  }
+
+  /* --- Логика интерактивного сравнения габаритов --- */
+  let selectedRows = [];
+
+  function selectRow(row) {
+    if (selectedRows.includes(row)) {
+      row.classList.remove('selected-row');
+      selectedRows = selectedRows.filter(r => r !== row);
+      clearHighlights('dimensions-table');
+      return;
+    }
+
+    if (selectedRows.length >= 2) {
+      selectedRows[0].classList.remove('selected-row');
+      selectedRows.shift();
+      clearHighlights('dimensions-table');
+    }
+
+    row.classList.add('selected-row');
+    selectedRows.push(row);
+
+    if (selectedRows.length === 2) {
+      applyComparison('dimensions-table', selectedRows[0], selectedRows[1], [1, 2, 3, 4, 5]);
+    }
+  }
+
+  /* --- Логика интерактивного сравнения тех. характеристик --- */
+  let selectedTechRows = [];
+
+  function selectTechRow(row) {
+    if (selectedTechRows.includes(row)) {
+      row.classList.remove('selected-row');
+      selectedTechRows = selectedTechRows.filter(r => r !== row);
+      clearHighlights('tech-table');
+      return;
+    }
+
+    if (selectedTechRows.length >= 2) {
+      selectedTechRows[0].classList.remove('selected-row');
+      selectedTechRows.shift();
+      clearHighlights('tech-table');
+    }
+
+    row.classList.add('selected-row');
+    selectedTechRows.push(row);
+
+    if (selectedTechRows.length === 2) {
+      applyComparison('tech-table', selectedTechRows[0], selectedTechRows[1], [1, 2, 5]);
+    }
+  }
+
+  /* --- Вспомогательные функции --- */
+  function clearHighlights(tableId) {
+    const table = document.getElementById(tableId);
+    const cells = table.querySelectorAll('td');
+    cells.forEach(c => c.classList.remove('val-max', 'val-min'));
+  }
+
+  function applyComparison(tableId, row1, row2, columnIndexes) {
+    clearHighlights(tableId);
+    const cells1 = row1.querySelectorAll('td');
+    const cells2 = row2.querySelectorAll('td');
+
+    columnIndexes.forEach(i => {
+      const cell1 = cells1[i];
+      const cell2 = cells2[i];
+
+      // Для таблицы габаритов берем текст и парсим числа
+      let val1, val2;
+      if (tableId === 'dimensions-table') {
+        val1 = parseInt(cell1.innerText.replace(/\D/g, ''), 10);
+        val2 = parseInt(cell2.innerText.replace(/\D/g, ''), 10);
+      } else {
+        // Для таблицы тех.характеристик используем data-value
+        val1 = parseFloat(cell1.getAttribute('data-value'));
+        val2 = parseFloat(cell2.getAttribute('data-value'));
+      }
+
+      if (!isNaN(val1) && !isNaN(val2)) {
+        if (val1 > val2) {
+          cell1.classList.add('val-max');
+          cell2.classList.add('val-min');
+        } else if (val1 < val2) {
+          cell1.classList.add('val-min');
+          cell2.classList.add('val-max');
+        }
+      }
+    });
+  }
+
+  /* Защита от маркеров [reference:N] */
+  (function () {
+    function stripRefs(node) {
+      if (node.nodeType === 3) {
+        if (/\[reference:\d+\]/.test(node.nodeValue)) {
+          node.nodeValue = node.nodeValue.replace(/\[reference:\d+\]/g, '');
+        }
+      } else if (node.nodeType === 1 && node.tagName !== 'SCRIPT' && node.tagName !== 'STYLE') {
+        for (var i = 0; i < node.childNodes.length; i++) stripRefs(node.childNodes[i]);
+      }
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      stripRefs(document.body);
+    });
+  })();
+</script>
+</body>
+</html>
